@@ -120,10 +120,10 @@ find package -type l -name 'miniupnpd'  -delete
 find package -type l -name 'luci-app-pnp'  -delete 
 
 
-download https://github.com/openwrt/packages \
+download https://github.com/jjm2473/packages \
 	net/miniupnpd  
 
-download https://github.com/openwrt/luci  \
+download https://github.com/jjm2473/luci  \
 	applications/luci-app-upnp
 
 
