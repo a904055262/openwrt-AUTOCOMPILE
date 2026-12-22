@@ -85,6 +85,8 @@ $gitclone https://github.com/tty228/luci-app-wechatpush $basedir/luci-app-wechat
 
 $gitclone https://github.com/Zerogiven-OpenWRT-Packages/luci-app-podman.git $basedir/luci-app-podman
 
+echo -下载 luci-app-oxidns
+$gitclone https://github.com/svenshi/luci-app-oxidns.git $basedir/luci-app-oxidns
 
 
 
@@ -105,23 +107,21 @@ download  https://github.com/immortalwrt/packages  \
 	net/msd_lite \
 	net/dufs 
 
+echo -下载luci vantage
+download  https://github.com/anothaDev/luci-theme-vantage  \
+	luci-theme-vantage \
+	luci-app-vantage \
+	luci-app-vantage-traffic \
+	luci-app-vantage-updater 
+	
 
 echo -下载 miniupnpd luci-app-upnp 允许私有地址转发
 find package -type l -name 'miniupnpd'  -delete 
 find package -type l -name 'luci-app-pnp'  -delete 
 
-echo -换6.0的podman
-find package -type l -name 'podman'  -delete 
-find package -type l -name 'netavark'  -delete 
-find package -type l -name 'aardvark-dns'  -delete
 
 download https://github.com/openwrt/packages \
-	net/miniupnpd  \
-	net/passt  \
-	net/netavark \
-	net/aardvark-dns \
-	utils/podman
-
+	net/miniupnpd  
 
 download https://github.com/openwrt/luci  \
 	applications/luci-app-upnp
@@ -131,24 +131,16 @@ echo -下载rtp2httpd
 download https://github.com/stackia/rtp2httpd \
 	openwrt-support/luci-app-rtp2httpd \
 	openwrt-support/rtp2httpd
-
-
+	
 mv package/cus/luci-app-rtp2httpd/Makefile.versioned package/cus/luci-app-rtp2httpd/Makefile
 mv package/cus/rtp2httpd/Makefile.versioned package/cus/rtp2httpd/Makefile
+
+
+
 
 ln -sf ../feeds/luci/luci.mk package/luci.mk
 ln -sf ../feeds/packages/lang package/lang
 
-# 修改r8168加载顺序,在usb网卡驱动前加载 openwrt/package/kernel/r8168/Makefile
-#AUTOLOAD:=$(call AutoProbe,r8168) > AUTOLOAD:=$(call AutoLoad,36,r8168)
-# sed -E -i '/AUTOLOAD:/s/AutoProbe/AutoLoad,36/' package/kernel/r8168/Makefile
-# grep 'AUTOLOAD:' package/kernel/r8168/Makefile
-
-# sed -E -i '/AUTOLOAD:/s/AutoProbe/AutoLoad,36/' package/kernel/r8125/Makefile
-# grep 'AUTOLOAD:' package/kernel/r8125/Makefile
-
-# sed -E -i '/AUTOLOAD:/s/AutoProbe/AutoLoad,36/' package/kernel/r8126/Makefile
-# grep 'AUTOLOAD:' package/kernel/r8126/Makefile
 
 
 rm -rf tmp
